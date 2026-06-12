@@ -1,0 +1,126 @@
+:root {
+  color: #f3e7bf;
+  background: #12100b;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 12px;
+  background-color: #15100d;
+  background-image:
+    linear-gradient(90deg, rgb(255 238 176 / 0.035) 1px, transparent 1px),
+    linear-gradient(0deg, rgb(255 238 176 / 0.025) 1px, transparent 1px),
+    linear-gradient(135deg, #2a1710 0%, #12100b 48%, #182016 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.cabinet {
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  padding: clamp(12px, 2.6vw, 24px);
+  border: 2px solid #5b3424;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgb(255 215 129 / 0.08), transparent 15%),
+    repeating-linear-gradient(90deg, #271810 0 8px, #21130e 8px 16px);
+  box-shadow:
+    0 26px 70px rgb(0 0 0 / 0.5),
+    inset 0 0 0 5px #140b08,
+    inset 0 0 0 7px #76452d;
+}
+
+.marquee {
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: 24px 1fr 24px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.marquee h1 {
+  margin: 0;
+  color: #ffd464;
+  font-size: clamp(1.15rem, 4vw, 2.45rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow:
+    3px 3px 0 #6b1f18,
+    0 0 18px rgb(255 74 45 / 0.45);
+}
+
+.marquee__light {
+  width: 20px;
+  aspect-ratio: 1;
+  border: 2px solid #2a120d;
+  border-radius: 50%;
+  background: #e03f2f;
+  box-shadow:
+    0 0 18px rgb(255 71 50 / 0.75),
+    inset -3px -3px 0 rgb(70 0 0 / 0.35);
+}
+
+.marquee__light--right {
+  background: #57c165;
+  box-shadow:
+    0 0 18px rgb(88 225 104 / 0.6),
+    inset -3px -3px 0 rgb(5 60 20 / 0.4);
+}
+
+#game {
+  display: block;
+  width: 288px;
+  max-width: calc(100vw - 72px);
+  aspect-ratio: 288 / 208;
+  margin-inline: auto;
+  border: 5px solid #0a0907;
+  outline: 2px solid #9c6239;
+  border-radius: 4px;
+  background: #050505;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  box-shadow:
+    inset 0 0 0 2px #3b2818,
+    0 18px 32px rgb(0 0 0 / 0.38);
+  cursor: crosshair;
+}
+
+#game:focus-visible {
+  outline-color: #ffd464;
+}
+
+@media (max-width: 560px) {
+  .cabinet {
+    max-width: calc(100vw - 16px);
+    padding: 10px;
+  }
+
+  .marquee {
+    min-height: 34px;
+    margin-bottom: 8px;
+  }
+
+  #game {
+    max-width: calc(100vw - 48px);
+  }
+}
